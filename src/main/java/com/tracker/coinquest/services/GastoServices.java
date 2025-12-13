@@ -20,9 +20,12 @@ public class GastoServices {
 	
 	// Inyección de dependencia del repositorio de gastos
 	private final GastoRepository gastoRepository;
-	private final UsuarioRepository usuarioRepository;
+	private final UsuarioService usuarioService;
 	
 	public Gastos registrarGasto(GastoRequestDTO dto) {
+			
+			// validar si el usuario esta autenticado
+			Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Validar el DTO del gasto
 		Validaciones.gastoDTOValido(dto);
@@ -35,7 +38,7 @@ public class GastoServices {
 				.descripcion(dto.descripcion())
 				.build();
 		
-		// todo ==> implementar la agregación del gasto al usuario
+		usuario.addGasto(gasto);
 			
 		// Guardar el gasto en la base de datos
 		return gastoRepository.save(gasto);
