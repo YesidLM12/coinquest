@@ -24,8 +24,8 @@ public class GastoServices {
 	
 	public Gastos registrarGasto(GastoRequestDTO dto) {
 			
-			// validar si el usuario esta autenticado
-			Usuario usuario = usuarioService.getUsuarioAutenticado();
+		// validar si el usuario esta autenticado
+		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Validar el DTO del gasto
 		Validaciones.gastoDTOValido(dto);

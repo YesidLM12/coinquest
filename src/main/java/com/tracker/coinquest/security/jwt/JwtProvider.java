@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
 
@@ -18,7 +19,7 @@ public class JwtProvider {
 	private JwtProperties jwtProperties;
 	
 	private Key getSigningKey(){
-			return Keys.hmacShaKeyFor(jwtProperties.getSecret().getBytes());
+			return Keys.hmacShaKeyFor(jwtProperties.getSecret().getBytes(StandardCharsets.UTF_8));
 	}
 	
 	// Generar token
@@ -43,7 +44,7 @@ public class JwtProvider {
 	// Validar token
 	public boolean isTokenValid(String token, UserDetails userDetails){
 			String username = extractUsername(token);
-			return username.equals(userDetails.getUsername()) && isTokenExpired(token);
+			return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
 	}
 	
 	private boolean isTokenExpired(String token){

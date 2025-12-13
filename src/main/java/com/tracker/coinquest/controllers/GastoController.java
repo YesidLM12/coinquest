@@ -34,6 +34,9 @@ public class GastoController {
 	@GetMapping
 	public ResponseEntity<List<Gastos>> obtenerTodosLosGastos() {
 		List<Gastos> gastos = gastoServices.obtenerTodosLosGastos();
+		if(gastos.isEmpty()){
+				ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
+		}
 		return ResponseEntity.ok(gastos);
 	}
 	
