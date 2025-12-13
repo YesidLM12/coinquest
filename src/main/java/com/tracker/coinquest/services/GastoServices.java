@@ -45,6 +45,10 @@ public class GastoServices {
 	}
 	
 	public Gastos editarGasto(Long id, GastoRequestDTO dto) {
+			
+			// validar si el usuario esta autenticado
+			usuarioService.getUsuarioAutenticado();
+			
 		// Validar el DTO del gasto
 		Validaciones.gastoDTOValido(dto);
 		
@@ -63,6 +67,9 @@ public class GastoServices {
 	}
 	
 	public void eliminarGasto(long id) {
+			
+			// validar si el usuario esta autenticado
+			usuarioService.getUsuarioAutenticado();
 		
 		 if (!gastoRepository.existsById(id)) {
 			 throw new IllegalArgumentException("Gasto no encontrado con ID: " + id);
@@ -72,6 +79,9 @@ public class GastoServices {
 	}
 	
 	public List<Gastos> filtrarPorFecha(LocalDate fecha) {
+			
+			// validar si el usuario esta autenticado
+			usuarioService.getUsuarioAutenticado();
 		 return gastoRepository.findByFecha(fecha);
 	}
 	
@@ -95,6 +105,8 @@ public class GastoServices {
 	}
 	
 	public List<Gastos> obtenerTodosLosGastos() {
+			// validar si el usuario esta autenticado
+			usuarioService.getUsuarioAutenticado();
 		 return gastoRepository.findAll();
 	}
 

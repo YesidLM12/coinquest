@@ -1,5 +1,6 @@
 package com.tracker.coinquest.security.jwt;
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,9 +28,10 @@ public class JwtFilter  extends OncePerRequestFilter {
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-		
+			// Captura el token de la cabecera (Authorization)
 		String authHeader = request.getHeader("Authorization");
 		
+		// Valida el token
 		if (authHeader != null && authHeader.startsWith("Bearer ")) {
 				String token = authHeader.substring(7);
 				
@@ -43,6 +45,14 @@ public class JwtFilter  extends OncePerRequestFilter {
 								boolean valid = jwtProvider.isTokenValid(token, userDetails);
 								
 								if (valid) {
+										
+										// Extrae userId del token
+										Claims claims = jwtProvider.extractClaims(token);
+										Long userId = claims.get("userId", Long.class);
+										
+										// Lo pone en request y en SecurityContext
+										request.setAttribute("userId", userId);
+										
 										UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
 										
 										authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
@@ -53,7 +63,6 @@ public class JwtFilter  extends OncePerRequestFilter {
 								}
 						}
 				} catch (Exception e) {
-						// IMPORTANTE: no rompas la request 1qa2esw34dr
 						e.printStackTrace();
 				}
 		}

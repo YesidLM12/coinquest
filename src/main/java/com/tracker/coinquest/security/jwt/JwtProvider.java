@@ -1,5 +1,6 @@
 package com.tracker.coinquest.security.jwt;
 
+import com.tracker.coinquest.security.services.UserDetailsImpl;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -25,11 +26,17 @@ public class JwtProvider {
 	// Generar token
 	public String generateToken(UserDetails userDetails){
 			
+			// Recibe usuario
+			UserDetailsImpl user = (UserDetailsImpl) userDetails;
+			
 			Date now = new Date();
 			Date expiry = new Date(now.getTime() + jwtProperties.getExpiration());
 			
+			// Crea JWT con username + userId
+			// Devuelve token firmado
 			return Jwts.builder()
 							       .setSubject(userDetails.getUsername())
+							       .claim("userId",user.getId())
 							       .setIssuedAt(now)
 							       .setExpiration(expiry)
 							       .signWith(getSigningKey(), SignatureAlgorithm.HS256)
@@ -51,7 +58,7 @@ public class JwtProvider {
 			return extractClaims(token).getExpiration().before(new Date());
 	}
 	
-	private Claims extractClaims(String token){
+	public Claims extractClaims(String token){
 			return Jwts.parserBuilder()
 							       .setSigningKey(getSigningKey())
 							       .build()
