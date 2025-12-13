@@ -17,46 +17,46 @@ public class UserDetailsImpl implements UserDetails {
 	
 	// Constructor que reciba el usuario
 	public UserDetailsImpl(Usuario user) {
-			this.id = user.getId();
-			this.email = user.getEmail();
-			this.password = user.getPassword();
+		this.id = user.getId();
+		this.email = user.getEmail();
+		this.password = user.getPassword();
 	}
 	
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-			
-			// Aquí puedes añadir más roles si lo deseas
-			return Collections.singleton(() -> "ROLE_USER");
+		
+		// Aquí puedes añadir más roles si lo deseas
+		return Collections.singleton(() -> "ROLE_USER");
 	}
 	
 	@Override
-	public  String getPassword() {
-			return password;
+	public String getPassword() {
+		return password;
 	}
 	
 	@Override
 	public String getUsername() {
-			return email;
+		return email;
 	}
 	
 	@Override
 	public boolean isAccountNonExpired() {
-			return true;
+		return true;
 	}
 	
 	@Override
 	public boolean isAccountNonLocked() {
-			return true;
+		return true;
 	}
 	
 	@Override
 	public boolean isCredentialsNonExpired() {
-			return true;
+		return true;
 	}
 	
 	@Override
 	public boolean isEnabled() {
-			return true;
+		return true;
 	}
-
+	
 }

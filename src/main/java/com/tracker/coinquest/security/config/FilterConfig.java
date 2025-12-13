@@ -9,11 +9,11 @@ import org.springframework.context.annotation.Configuration;
 public class FilterConfig {
 	
 	// Deshabilita el registro automatico de filtros (JwtFiler)
-
+	
 	@Bean
 	public FilterRegistrationBean<JwtFilter> registration(JwtFilter filter) {
 		FilterRegistrationBean<JwtFilter> registration = new FilterRegistrationBean<>(filter);
 		registration.setEnabled(false);  // ✅ DESHABILITAR registro automático
 		return registration;
-}
+	}
 }

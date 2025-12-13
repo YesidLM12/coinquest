@@ -45,32 +45,32 @@ public class Usuario {
 	private Avatar avatar;
 	
 	public void addGasto(Gastos gasto) {
-			gastos.add(gasto);
-			gasto.setUsuario(this);
+		gastos.add(gasto);
+		gasto.setUsuario(this);
 	}
 	
 	public void removeGasto(Gastos gasto) {
-			gastos.remove(gasto);
-			gasto.setUsuario(null);
+		gastos.remove(gasto);
+		gasto.setUsuario(null);
 	}
 	
 	public void asignarPresupuesto(Presupuesto presupuesto) {
-			this.presupuesto = presupuesto;
-			presupuesto.setUsuario(this);
+		this.presupuesto = presupuesto;
+		presupuesto.setUsuario(this);
 	}
 	
 	public void eliminarPresupuesto(Presupuesto presupuesto) {
-			this.presupuesto = null;
-			presupuesto.setUsuario(null);
+		this.presupuesto = null;
+		presupuesto.setUsuario(null);
 	}
 	
-	public void asignarAvatar(Avatar avatar){
-			this.avatar = avatar;
-			avatar.setUsuario(this);
+	public void asignarAvatar(Avatar avatar) {
+		this.avatar = avatar;
+		avatar.setUsuario(this);
 	}
 	
-	public void eliminarAvatar(Avatar avatar){
-			this.avatar = null;
-			avatar.setUsuario(null);
+	public void eliminarAvatar(Avatar avatar) {
+		this.avatar = null;
+		avatar.setUsuario(null);
 	}
 }

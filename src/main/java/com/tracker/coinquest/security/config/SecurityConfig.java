@@ -34,37 +34,25 @@ public class SecurityConfig {
 	}
 	
 	// Provider basado en UserDetailsService + BCrypt
-
+	
 	@Bean
 	public AuthenticationProvider authenticationProvider() {
 		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
 		provider.setUserDetailsService(userDetailsService);
-		provider.setPasswordEncoder( passwordEncoder() );
+		provider.setPasswordEncoder(passwordEncoder());
 		return provider;
 	}
 	
 	@Bean
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
-			return configuration.getAuthenticationManager();
+		return configuration.getAuthenticationManager();
 	}
 	
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-			http
-							.csrf(AbstractHttpConfigurer::disable)
-							.anonymous(AbstractHttpConfigurer::disable)
-							.authorizeHttpRequests(auth -> auth
-                 .requestMatchers("/api/auth/**").permitAll()
-                 .requestMatchers("/api/**").authenticated()
-                 .anyRequest().authenticated()
-							)
-							.sessionManagement(session -> session
-								.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-							)
-							.authenticationProvider(authenticationProvider())
-							.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
-			
-			return http.build();
-							
+		http.csrf(AbstractHttpConfigurer::disable).anonymous(AbstractHttpConfigurer::disable).authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/**").permitAll().requestMatchers("/api/**").authenticated().anyRequest().authenticated()).sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).authenticationProvider(authenticationProvider()).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+		
+		return http.build();
+		
 	}
 }

@@ -68,17 +68,16 @@ public class UsuarioService {
 		return usuarioRepository.save( usuarioExistente );
 		
 	}
-
+	
 	// Valida que el usuario esté autenticado
 	public Usuario getUsuarioAutenticado() {
 		Object userId = request.getAttribute("userId");
 		
-		if(userId == null) {
-				throw new IllegalArgumentException("Usuario no autenticado");
+		if (userId == null) {
+			throw new IllegalArgumentException("Usuario no autenticado");
 		}
 		
-		return usuarioRepository.findById((Long) userId)
-						       .orElseThrow(() -> new RuntimeException("Usuario no existe"));
+		return usuarioRepository.findById((Long) userId).orElseThrow(() -> new RuntimeException("Usuario no existe"));
 	}
 
 	// Utilitario para autenticas usuario

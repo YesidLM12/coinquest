@@ -11,27 +11,27 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
-
+	
 	/*
-	* Esta clase es la que va a permitir cargar
-	* el usuario por el email para luego devolver
-	* una instancia de UserDetailsServiceImpl
-	*/
+	 * Esta clase es la que va a permitir cargar
+	 * el usuario por el email para luego devolver
+	 * una instancia de UserDetailsServiceImpl
+	 */
 	
 	@Autowired
 	private UsuarioRepository repo;
 	
 	@Override
-	public UserDetails loadUserByUsername(String email) throws  UsernameNotFoundException {
-			
-			// Buscar el usuario en la base de datos
-			Usuario user = repo.findByEmail(email);
-			
-			if(user==null) {
-					throw new UsernameNotFoundException("Usuario no encontrado");
-			}
-			
-			// Devuelve una instancia de UserDetails personalizada
-			return new UserDetailsImpl(user);
+	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+		
+		// Buscar el usuario en la base de datos
+		Usuario user = repo.findByEmail(email);
+		
+		if (user == null) {
+			throw new UsernameNotFoundException("Usuario no encontrado");
+		}
+		
+		// Devuelve una instancia de UserDetails personalizada
+		return new UserDetailsImpl(user);
 	}
 }

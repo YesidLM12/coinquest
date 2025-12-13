@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 @Builder
 @Table(name = "limites_por_categoria")
 public class LimitesPorCategoria {
-
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;

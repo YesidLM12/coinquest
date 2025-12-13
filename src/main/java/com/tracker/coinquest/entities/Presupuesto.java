@@ -31,10 +31,14 @@ public class Presupuesto {
 	// Relación con usuarios
 	@OneToOne
 	@JoinColumn(name = "usuario_id", nullable = false)
-	private  Usuario usuario;
+	private Usuario usuario;
 	
-	// Realción con Limites por categoria
+	// Relación con limite por categoria
 	@OneToMany(mappedBy = "presupuesto", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<LimitesPorCategoria> limitesPorCategoria;
 	
+	public void addLimitePorCategoria(LimitesPorCategoria limite) {
+		limitesPorCategoria.add(limite);
+		limite.setPresupuesto(this);
+	}
 }

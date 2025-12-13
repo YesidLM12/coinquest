@@ -53,18 +53,18 @@ public class Validaciones {
 	}
 	
 	public static void presupuestoDTOValido(PresupuestoRequestDTO dto) {
-			
-			if (dto.montoTotal() == null || dto.montoTotal().doubleValue() <= 0) {
-					throw new IllegalArgumentException("El monto total debe ser mayor a cero.");
-			}
-			
-			if (dto.mes() < 1 || dto.mes() > 12) {
-					throw new IllegalArgumentException("El mes debe estar entre 1 y 12.");
-			}
-			
-			if (dto.anio() == null || dto.anio().getValue() < Year.now().getValue()) {
-					throw new IllegalArgumentException("El año debe ser mayor o igual al año actual.");
-			}
+		
+		if (dto.montoTotal() == null || dto.montoTotal().doubleValue() <= 0) {
+			throw new IllegalArgumentException("El monto total debe ser mayor a cero.");
+		}
+		
+		if (dto.mes() < 1 || dto.mes() > 12) {
+			throw new IllegalArgumentException("El mes debe estar entre 1 y 12.");
+		}
+		
+		if (dto.anio() == null || dto.anio().getValue() < Year.now().getValue()) {
+			throw new IllegalArgumentException("El año debe ser mayor o igual al año actual.");
+		}
 	}
 	
 }

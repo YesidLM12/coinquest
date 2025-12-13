@@ -20,10 +20,10 @@ public class GastoController {
 	private final GastoServices gastoServices;
 	
 	/*
-	* =============================================================================
-	*                             OPERACIONES BÁSICAS
-	* =============================================================================
-	*/
+	 * =============================================================================
+	 *                             OPERACIONES BÁSICAS
+	 * =============================================================================
+	 */
 	
 	@PostMapping
 	public ResponseEntity<Gastos> registrarGasto(@RequestBody GastoRequestDTO dto) {
@@ -34,57 +34,57 @@ public class GastoController {
 	@GetMapping
 	public ResponseEntity<List<Gastos>> obtenerTodosLosGastos() {
 		List<Gastos> gastos = gastoServices.obtenerTodosLosGastos();
-		if(gastos.isEmpty()){
-				ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
+		if (gastos.isEmpty()) {
+			ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
 		}
 		return ResponseEntity.ok(gastos);
 	}
 	
 	@GetMapping("/{id}")
 	public ResponseEntity<Gastos> obtenerGastoPorId(@PathVariable Long id) {
-			Gastos gasto = gastoServices.obtenerGastoPorId(id);
-			return ResponseEntity.ok(gasto);
+		Gastos gasto = gastoServices.obtenerGastoPorId(id);
+		return ResponseEntity.ok(gasto);
 	}
 	
 	@PutMapping("/{id}")
 	public ResponseEntity<Gastos> editarGasto(@PathVariable Long id, @RequestBody GastoRequestDTO dto) {
-			Gastos gastoActualizado = gastoServices.editarGasto(id, dto);
-			return ResponseEntity.ok(gastoActualizado);
+		Gastos gastoActualizado = gastoServices.editarGasto(id, dto);
+		return ResponseEntity.ok(gastoActualizado);
 	}
 	
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminarGasto(@PathVariable Long id) {
-			gastoServices.eliminarGasto(id);
-			return ResponseEntity.noContent().build();
+		gastoServices.eliminarGasto(id);
+		return ResponseEntity.noContent().build();
 	}
 	
 	
 	/* =============================================================================
-	*                        OPERACIONES ADICIONALES
-	* =============================================================================
-	*/
+	 *                        OPERACIONES ADICIONALES
+	 * =============================================================================
+	 */
 	
 	@GetMapping("/filtrarPorFecha")
 	public ResponseEntity<List<Gastos>> obtenerGastosPorFecha(@RequestParam LocalDate fecha) {
-			List<Gastos> gastos = gastoServices.filtrarPorFecha(fecha);
-			return ResponseEntity.ok(gastos);
+		List<Gastos> gastos = gastoServices.filtrarPorFecha(fecha);
+		return ResponseEntity.ok(gastos);
 	}
 	
 	@GetMapping("/filtrarPorCategoria")
 	public ResponseEntity<List<Gastos>> obtenerGastosPorCategoria(@RequestParam Categoria categoria) {
-			List<Gastos> gastos = gastoServices.filtrarGastosPorCategoria(categoria);
-			return ResponseEntity.ok(gastos);
+		List<Gastos> gastos = gastoServices.filtrarGastosPorCategoria(categoria);
+		return ResponseEntity.ok(gastos);
 	}
 	
 	@GetMapping("/filtrarPorRangoDeFechas")
 	public ResponseEntity<List<Gastos>> obtenerGastosPorRangoDeFechas(@RequestParam LocalDate fechaInicio, @RequestParam LocalDate fechaFin) {
-			List<Gastos> gastos = gastoServices.filtrarPorRangoFechas(fechaInicio, fechaFin);
-			return ResponseEntity.ok(gastos);
+		List<Gastos> gastos = gastoServices.filtrarPorRangoFechas(fechaInicio, fechaFin);
+		return ResponseEntity.ok(gastos);
 	}
 	
 	@GetMapping("/filtrarPorRangoDeFechasYCategoria")
 	public ResponseEntity<List<Gastos>> obtenerGastosPorRangoDeFechasYCategoria(@RequestParam LocalDate fechaInicio, @RequestParam LocalDate fechaFin, @RequestParam Categoria categoria) {
-			List<Gastos> gastos = gastoServices.filtrarGastosPorRangoFechasYCategoria(fechaInicio, fechaFin, categoria);
-			return ResponseEntity.ok(gastos);
+		List<Gastos> gastos = gastoServices.filtrarGastosPorRangoFechasYCategoria(fechaInicio, fechaFin, categoria);
+		return ResponseEntity.ok(gastos);
 	}
 }

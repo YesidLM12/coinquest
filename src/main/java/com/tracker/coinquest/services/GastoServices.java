@@ -23,7 +23,7 @@ public class GastoServices {
 	private final UsuarioService usuarioService;
 	
 	public Gastos registrarGasto(GastoRequestDTO dto) {
-			
+		
 		// validar si el usuario esta autenticado
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
@@ -31,30 +31,24 @@ public class GastoServices {
 		Validaciones.gastoDTOValido(dto);
 		
 		// Crear una nueva entidad de gasto a partir del DTO
-		Gastos gasto = Gastos.builder()
-				.monto(dto.monto())
-				.fecha(dto.fecha())
-				.categoria(dto.categoria())
-				.descripcion(dto.descripcion())
-				.build();
+		Gastos gasto = Gastos.builder().monto(dto.monto()).fecha(dto.fecha()).categoria(dto.categoria()).descripcion(dto.descripcion()).build();
 		
 		usuario.addGasto(gasto);
-			
+		
 		// Guardar el gasto en la base de datos
 		return gastoRepository.save(gasto);
 	}
 	
 	public Gastos editarGasto(Long id, GastoRequestDTO dto) {
-			
-			// validar si el usuario esta autenticado
-			usuarioService.getUsuarioAutenticado();
-			
+		
+		// validar si el usuario esta autenticado
+		usuarioService.getUsuarioAutenticado();
+		
 		// Validar el DTO del gasto
 		Validaciones.gastoDTOValido(dto);
 		
 		// Buscar el gasto existente por su ID
-		Gastos gastoExistente = gastoRepository.findById(id)
-				.orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
+		Gastos gastoExistente = gastoRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
 		
 		// Actualizar los campos del gasto existente
 		gastoExistente.setMonto(dto.monto());
@@ -67,53 +61,45 @@ public class GastoServices {
 	}
 	
 	public void eliminarGasto(long id) {
-			
-			// validar si el usuario esta autenticado
-			usuarioService.getUsuarioAutenticado();
 		
-		 if (!gastoRepository.existsById(id)) {
-			 throw new IllegalArgumentException("Gasto no encontrado con ID: " + id);
-		 }
-		 gastoRepository.deleteById(id);
-		 
+		// validar si el usuario esta autenticado
+		Usuario usuario = usuarioService.getUsuarioAutenticado();
+		
+		if (!gastoRepository.existsById(id)) {
+			throw new IllegalArgumentException("Gasto no encontrado con ID: " + id);
+		}
+		usuario.removeGasto(gastoRepository.getReferenceById(id));
+		
 	}
 	
 	public List<Gastos> filtrarPorFecha(LocalDate fecha) {
-			
-			// validar si el usuario esta autenticado
-			usuarioService.getUsuarioAutenticado();
-		 return gastoRepository.findByFecha(fecha);
+		
+		// validar si el usuario esta autenticado
+		usuarioService.getUsuarioAutenticado();
+		return gastoRepository.findByFecha(fecha);
 	}
 	
 	public List<Gastos> filtrarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
-		 return gastoRepository.findAll().stream()
-				 .filter(gasto -> !gasto.getFecha().isBefore(fechaInicio) && !gasto.getFecha().isAfter(fechaFin))
-				 .collect(Collectors.toList());
+		return gastoRepository.findAll().stream().filter(gasto -> !gasto.getFecha().isBefore(fechaInicio) && !gasto.getFecha().isAfter(fechaFin)).collect(Collectors.toList());
 	}
 	
 	public List<Gastos> filtrarGastosPorCategoria(Categoria categoria) {
-		 return gastoRepository.findAll().stream()
-				 .filter(gasto -> gasto.getCategoria() == categoria)
-				 .collect(Collectors.toList());
+		return gastoRepository.findAll().stream().filter(gasto -> gasto.getCategoria() == categoria).collect(Collectors.toList());
 	}
 	
 	public List<Gastos> filtrarGastosPorRangoFechasYCategoria(LocalDate fechaInicio, LocalDate fechaFin, Categoria categoria) {
-		 return gastoRepository.findAll().stream()
-				 .filter(gasto -> !gasto.getFecha().isBefore(fechaInicio) && !gasto.getFecha().isAfter(fechaFin))
-				 .filter(gasto -> gasto.getCategoria() == categoria)
-				 .collect(Collectors.toList());
+		return gastoRepository.findAll().stream().filter(gasto -> !gasto.getFecha().isBefore(fechaInicio) && !gasto.getFecha().isAfter(fechaFin)).filter(gasto -> gasto.getCategoria() == categoria).collect(Collectors.toList());
 	}
 	
 	public List<Gastos> obtenerTodosLosGastos() {
-			// validar si el usuario esta autenticado
-			usuarioService.getUsuarioAutenticado();
-		 return gastoRepository.findAll();
+		// validar si el usuario esta autenticado
+		usuarioService.getUsuarioAutenticado();
+		return gastoRepository.findAll();
 	}
-
-public Gastos obtenerGastoPorId(Long id) {
-		 return gastoRepository.findById(id)
-		.orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
-}
-
-// todo ==> calcular impacto en gamificación
+	
+	public Gastos obtenerGastoPorId(Long id) {
+		return gastoRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
+	}
+	
+	// todo ==> calcular impacto en gamificación
 }
