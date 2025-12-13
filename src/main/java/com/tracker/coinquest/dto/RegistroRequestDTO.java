@@ -4,7 +4,7 @@ import com.tracker.coinquest.entities.Avatar;
 import com.tracker.coinquest.utils.Moneda;
 
 public record RegistroRequestDTO(
-				String nombre,
+				String username,
 				String email,
 				Avatar avatar,
 				String password,

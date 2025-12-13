@@ -26,7 +26,7 @@ public class Validaciones {
 	}
 	
 	public static void registroDTOValido(RegistroRequestDTO dto) {
-		if (dto.nombre() == null || dto.nombre().isBlank()) {
+		if (dto.username() == null || dto.username().isBlank()) {
 			throw new IllegalArgumentException("El nombre no puede estar vacío.");
 		}
 		if (dto.email() == null || dto.email().isBlank() || !dto.email().contains("@")) {

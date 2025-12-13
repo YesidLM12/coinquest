@@ -12,7 +12,7 @@ public class UsuarioMapper {
 	
 	public static Usuario toEntity(RegistroRequestDTO dto) {
 		return Usuario.builder()
-						.nombre( dto.nombre() )
+						.username( dto.username() )
 						.email( dto.email() )
 		        .avatar(dto.avatar())
 						.password(PasswordUtil.hashPassword( dto.password() ) )

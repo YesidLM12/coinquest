@@ -46,7 +46,7 @@ public class UsuarioService {
 		Usuario usuarioExistente = usuarioRepository.findById(id)
 						.orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con ID: " + id));
 		
-		usuarioExistente.setNombre( dto.nombre() );
+		usuarioExistente.setUsername( dto.username() );
 		usuarioExistente.setEmail( dto.email() );
 		usuarioExistente.setPassword( PasswordUtil.hashPassword(dto.password()) );
 		usuarioExistente.setMoneda( dto.moneda() );
