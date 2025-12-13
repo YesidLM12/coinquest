@@ -3,6 +3,8 @@ package com.tracker.coinquest.services;
 import com.tracker.coinquest.dto.LoginRequestDTO;
 import com.tracker.coinquest.dto.RegistroRequestDTO;
 import com.tracker.coinquest.entities.Usuario;
+import com.tracker.coinquest.exceptions.NoAuthenticatedException;
+import com.tracker.coinquest.exceptions.NotFoundException;
 import com.tracker.coinquest.mappers.UsuarioMapper;
 import com.tracker.coinquest.repositories.UsuarioRepository;
 import com.tracker.coinquest.utils.PasswordUtil;
@@ -61,7 +63,7 @@ public class UsuarioService {
 		Validaciones.passwordValida(nuevaPassword);
 		
 		Usuario usuarioExistente = usuarioRepository.findById(id)
-						.orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con ID: " + id));
+						.orElseThrow(() -> new NotFoundException("Usuario no encontrado con ID: " + id));
 		
 		usuarioExistente.setPassword( PasswordUtil.hashPassword(nuevaPassword) );
 		
@@ -74,24 +76,9 @@ public class UsuarioService {
 		Object userId = request.getAttribute("userId");
 		
 		if (userId == null) {
-			throw new IllegalArgumentException("Usuario no autenticado");
+			throw new NoAuthenticatedException("Usuario no autenticado");
 		}
 		
-		return usuarioRepository.findById((Long) userId).orElseThrow(() -> new RuntimeException("Usuario no existe"));
-	}
-
-	// Utilitario para autenticas usuario
-	public  Usuario autenticarUsuario(LoginRequestDTO dto) {
-		Usuario usuario = usuarioRepository.findAll()
-						                  .stream()
-						                  .filter(u -> u.getEmail().equals(dto.email()))
-						                  .findFirst()
-						                  .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con el email proporcionado"));
-		
-		if (!PasswordUtil.checkPassword(dto.password(), usuario.getPassword())) {
-				throw new IllegalArgumentException("Contraseña incorrecta");
-		}
-		
-		return usuario;
+		return usuarioRepository.findById((Long) userId).orElseThrow(() -> new NotFoundException("Usuario no existe"));
 	}
 }

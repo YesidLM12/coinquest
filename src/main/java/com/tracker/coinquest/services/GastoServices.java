@@ -3,6 +3,8 @@ package com.tracker.coinquest.services;
 import com.tracker.coinquest.dto.GastoRequestDTO;
 import com.tracker.coinquest.entities.Gastos;
 import com.tracker.coinquest.entities.Usuario;
+import com.tracker.coinquest.exceptions.AccessDeniedException;
+import com.tracker.coinquest.exceptions.NotFoundException;
 import com.tracker.coinquest.repositories.GastoRepository;
 import com.tracker.coinquest.repositories.UsuarioRepository;
 import com.tracker.coinquest.utils.Categoria;
@@ -45,11 +47,11 @@ public class GastoServices {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Verificar que el gasto exista en la base de datos
-		Gastos gastoExistente = gastoRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
+		Gastos gastoExistente = gastoRepository.findById(id).orElseThrow(() -> new NotFoundException("Gasto no encontrado con ID: " + id));
 		
 		// verificar que el gasto pertenece al usuario autenticado
 		if (!gastoExistente.getUsuario().getId().equals(usuario.getId())) {
-			throw new SecurityException("No tienes permiso para editar este gasto");
+			throw new AccessDeniedException("No tienes permiso para editar este gasto");
 		}
 		
 		// Actualizar los campos del gasto existente
@@ -67,11 +69,11 @@ public class GastoServices {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Verificar que el gasto exista en la base de datos
-		Gastos gasto = gastoRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
+		Gastos gasto = gastoRepository.findById(id).orElseThrow(() -> new NotFoundException ("Gasto no encontrado con ID: " + id));
 		
 		// Verificar que el gasto pertenece al usuario autenticado
 		if (!gasto.getUsuario().getId().equals(usuario.getId())) {
-			throw new SecurityException("No tienes permiso para eliminar este gasto");
+			throw new AccessDeniedException("No tienes permiso para eliminar este gasto");
 		}
 		
 		// Eliminar gasto
@@ -123,7 +125,7 @@ public class GastoServices {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Verificar que el gasto exista en la base de datos
-		return gastoRepository.findById(id).stream().filter(gasto -> gasto.getUsuario().getId().equals(usuario.getId())).findFirst().orElseThrow(() -> new IllegalArgumentException("Gasto no encontrado con ID: " + id));
+		return gastoRepository.findById(id).stream().filter(gasto -> gasto.getUsuario().getId().equals(usuario.getId())).findFirst().orElseThrow(() -> new NotFoundException("Gasto no encontrado con ID: " + id));
 	}
 	
 	// todo ==> calcular impacto en gamificación

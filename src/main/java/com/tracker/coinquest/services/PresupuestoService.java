@@ -1,7 +1,6 @@
 package com.tracker.coinquest.services;
 
 import com.tracker.coinquest.dto.PresupuestoRequestDTO;
-import com.tracker.coinquest.entities.LimitesPorCategoria;
 import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.entities.Usuario;
 import com.tracker.coinquest.mappers.PresupuestoMapper;
