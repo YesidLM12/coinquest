@@ -2,18 +2,19 @@ package com.tracker.coinquest.services;
 
 import com.tracker.coinquest.dto.GastoRequestDTO;
 import com.tracker.coinquest.entities.Gastos;
+import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.entities.Usuario;
 import com.tracker.coinquest.exceptions.AccessDeniedException;
 import com.tracker.coinquest.exceptions.NotFoundException;
+import com.tracker.coinquest.exceptions.ValidationException;
 import com.tracker.coinquest.repositories.GastoRepository;
-import com.tracker.coinquest.repositories.UsuarioRepository;
 import com.tracker.coinquest.utils.Categoria;
 import com.tracker.coinquest.utils.Validaciones;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,21 @@ public class GastoServices {
 		
 		// Asignar el usuario al gasto
 		usuario.addGasto(gasto);
+		
+		// Obtener el presupuesto del usuario
+		Presupuesto presupuesto = usuario.getPresupuesto();
+		
+		// Obtener los límites por categoria del presupuesto
+		presupuesto.getLimitesPorCategoria().stream().filter(limite -> limite.getCategoria().equals(gasto.getCategoria())).findFirst().ifPresent(limite -> {
+			// Calcular el nuevo monto consumido
+			BigDecimal nuevoTotal = limite.getMontoConsumido().add(gasto.getMonto());
+			
+			// Validar que no se exceda el monto definido por el presupuesto
+			if (nuevoTotal.compareTo(limite.getLimite()) > 0) {
+				throw new ValidationException("El gasto excede el limite definido para la categoria: " + limite.getCategoria());
+			}
+			limite.setMontoConsumido(nuevoTotal);
+		});
 		
 		// Guardar el gasto en la base de datos
 		return gastoRepository.save(gasto);
@@ -69,7 +85,7 @@ public class GastoServices {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Verificar que el gasto exista en la base de datos
-		Gastos gasto = gastoRepository.findById(id).orElseThrow(() -> new NotFoundException ("Gasto no encontrado con ID: " + id));
+		Gastos gasto = gastoRepository.findById(id).orElseThrow(() -> new NotFoundException("Gasto no encontrado con ID: " + id));
 		
 		// Verificar que el gasto pertenece al usuario autenticado
 		if (!gasto.getUsuario().getId().equals(usuario.getId())) {
@@ -113,7 +129,7 @@ public class GastoServices {
 	}
 	
 	public List<Gastos> obtenerTodosLosGastos() {
-		// Obtener el usuario esta autenticado
+		// Obtener el usuario autenticado
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Filtrar gastos por usuario

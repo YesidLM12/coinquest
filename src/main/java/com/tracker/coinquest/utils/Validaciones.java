@@ -2,7 +2,7 @@ package com.tracker.coinquest.utils;
 
 import com.tracker.coinquest.dto.GastoRequestDTO;
 import com.tracker.coinquest.dto.LoginRequestDTO;
-import com.tracker.coinquest.dto.PresupuestoRequestDTO;
+import com.tracker.coinquest.dto.PresupuestoDTO;
 import com.tracker.coinquest.dto.RegistroRequestDTO;
 import com.tracker.coinquest.exceptions.ValidationException;
 
@@ -53,7 +53,7 @@ public class Validaciones {
 		}
 	}
 	
-	public static void presupuestoDTOValido(PresupuestoRequestDTO dto) {
+	public static void presupuestoDTOValido(PresupuestoDTO dto) {
 		
 		if (dto.montoTotal() == null || dto.montoTotal().doubleValue() <= 0) {
 			throw new ValidationException("El monto total debe ser mayor a cero.");

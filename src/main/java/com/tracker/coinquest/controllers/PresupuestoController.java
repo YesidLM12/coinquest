@@ -1,14 +1,13 @@
 package com.tracker.coinquest.controllers;
 
-import com.tracker.coinquest.dto.PresupuestoRequestDTO;
+import com.tracker.coinquest.dto.PresupuestoDTO;
 import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.services.PresupuestoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -18,8 +17,20 @@ public class PresupuestoController {
 	private final PresupuestoService presupuestoService;
 	
 	@PostMapping
-	public ResponseEntity<Presupuesto> crearPresupuesto(@RequestBody PresupuestoRequestDTO dto) {
+	public ResponseEntity<Presupuesto> crearPresupuesto(@RequestBody PresupuestoDTO dto) {
 		Presupuesto presupuesto = presupuestoService.crearPresupuesto(dto);
+		return ResponseEntity.ok(presupuesto);
+	}
+	
+	@GetMapping
+	public ResponseEntity<List<Presupuesto>> obtenerPresupuesto (){
+		List<Presupuesto> presupuesto = presupuestoService.getPresupuesto();
+		return ResponseEntity.ok(presupuesto);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<Presupuesto> editarPresupuesto (@PathVariable Long id, @RequestBody PresupuestoDTO dto){
+		Presupuesto presupuesto = presupuestoService.editarPresupuesto(dto, id);
 		return ResponseEntity.ok(presupuesto);
 	}
 }

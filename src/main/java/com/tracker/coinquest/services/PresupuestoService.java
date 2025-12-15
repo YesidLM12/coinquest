@@ -1,6 +1,6 @@
 package com.tracker.coinquest.services;
 
-import com.tracker.coinquest.dto.PresupuestoRequestDTO;
+import com.tracker.coinquest.dto.PresupuestoDTO;
 import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.entities.Usuario;
 import com.tracker.coinquest.mappers.PresupuestoMapper;
@@ -9,6 +9,8 @@ import com.tracker.coinquest.utils.Validaciones;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class PresupuestoService {
@@ -16,7 +18,7 @@ public class PresupuestoService {
 	private final PresupuestoRepository presupuestoRepository;
 	private final UsuarioService usuarioService;
 	
-	public Presupuesto crearPresupuesto(PresupuestoRequestDTO dto) {
+	public Presupuesto crearPresupuesto(PresupuestoDTO dto) {
 		Validaciones.presupuestoDTOValido(dto);
 		
 		// Crear una nueva entidad de presupuesto a partir del DTO
@@ -35,7 +37,7 @@ public class PresupuestoService {
 		return presupuestoRepository.save(presupuesto);
 	}
 	
-	public Presupuesto editarPresupuesto(PresupuestoRequestDTO dto, Long id) {
+	public Presupuesto editarPresupuesto(PresupuestoDTO dto, Long id) {
 		// Obtener el usuario autenticado
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
@@ -55,6 +57,14 @@ public class PresupuestoService {
 		
 		// Guardar los nuevos datos en la base de datos sin crear otro presupuesto
 		return presupuestoRepository.save(presupuestoExistente);
+	}
+	
+	public List<Presupuesto> getPresupuesto() {
+		// Obtener el usuario autenticado
+		Usuario usuario = usuarioService.getUsuarioAutenticado();
+		
+		// Obtener el presupuesto del usuario autenticado
+		return presupuestoRepository.findAll().stream().filter(presupuesto -> presupuesto.getUsuario().getId().equals(usuario.getId())).toList();
 	}
 	
 	// todo ==> implementar generar alertas

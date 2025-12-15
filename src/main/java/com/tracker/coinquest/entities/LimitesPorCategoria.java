@@ -22,6 +22,7 @@ public class LimitesPorCategoria {
 	private int id;
 	
 	private Categoria categoria;
+	private BigDecimal montoConsumido;
 	private BigDecimal limite;
 	
 	@ManyToOne

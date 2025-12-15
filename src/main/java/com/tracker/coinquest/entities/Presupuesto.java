@@ -1,6 +1,5 @@
 package com.tracker.coinquest.entities;
 
-import com.tracker.coinquest.utils.Categoria;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,7 +9,6 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.Year;
 import java.util.List;
-import java.util.Map;
 
 @Entity
 @Data
@@ -33,7 +31,7 @@ public class Presupuesto {
 	@JoinColumn(name = "usuario_id", nullable = false)
 	private Usuario usuario;
 	
-	// Relación con limite por categoria
+	// Relación con límite por categoria
 	@OneToMany(mappedBy = "presupuesto", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<LimitesPorCategoria> limitesPorCategoria;
 	
