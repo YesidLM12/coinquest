@@ -31,7 +31,9 @@ public class PresupuestoService {
 		presupuesto.setUsuario(usuario);
 		
 		// Asignar limites por categoria
-		dto.limitesPorCategoria().forEach(presupuesto::addLimitePorCategoria); // method reference
+		presupuesto.getLimitesPorCategoria().forEach(limite -> {
+			limite.setPresupuesto(presupuesto);
+		});
 		
 		// Guardar el presupuesto en la base de datos
 		return presupuestoRepository.save(presupuesto);

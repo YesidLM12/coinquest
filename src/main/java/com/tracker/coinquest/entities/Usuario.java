@@ -41,7 +41,8 @@ public class Usuario {
 	private Presupuesto presupuesto;
 	
 	// relación con avatar
-	@OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToOne
+	(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
 	private Avatar avatar;
 	
 	public void addGasto(Gastos gasto) {

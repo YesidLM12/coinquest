@@ -1,5 +1,6 @@
 package com.tracker.coinquest.controllers;
 
+import com.tracker.coinquest.dto.LoginResponseDTO;
 import com.tracker.coinquest.dto.PresupuestoDTO;
 import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.services.PresupuestoService;
@@ -17,9 +18,9 @@ public class PresupuestoController {
 	private final PresupuestoService presupuestoService;
 	
 	@PostMapping
-	public ResponseEntity<Presupuesto> crearPresupuesto(@RequestBody PresupuestoDTO dto) {
+	public ResponseEntity<PresupuestoDTO> crearPresupuesto(@RequestBody PresupuestoDTO dto) {
 		Presupuesto presupuesto = presupuestoService.crearPresupuesto(dto);
-		return ResponseEntity.ok(presupuesto);
+		return ResponseEntity.ok().build();
 	}
 	
 	@GetMapping

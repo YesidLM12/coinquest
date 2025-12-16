@@ -7,7 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.Year;
 import java.util.List;
 
 @Entity
@@ -15,7 +14,9 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table(name = "presupuesto")
+@Table(name = "presupuesto", uniqueConstraints = @UniqueConstraint(columnNames = {"usuario_id", "mes", "anio"}))
+// UniqueConstrains, para que las columnas mencionadas no puedan tener duplicados
+
 public class Presupuesto {
 	
 	@Id
@@ -24,19 +25,14 @@ public class Presupuesto {
 	
 	private BigDecimal montoTotal;
 	private int mes;
-	private Year anio;
+	private int anio;
 	
 	// Relación con usuarios
-	@OneToOne
+	@ManyToOne
 	@JoinColumn(name = "usuario_id", nullable = false)
 	private Usuario usuario;
 	
 	// Relación con límite por categoria
 	@OneToMany(mappedBy = "presupuesto", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<LimitesPorCategoria> limitesPorCategoria;
-	
-	public void addLimitePorCategoria(LimitesPorCategoria limite) {
-		limitesPorCategoria.add(limite);
-		limite.setPresupuesto(this);
-	}
 }

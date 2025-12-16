@@ -19,12 +19,15 @@ public class LimitesPorCategoria {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private Integer id;
 	
+	@Enumerated(EnumType.STRING)
 	private Categoria categoria;
+	
 	private BigDecimal montoConsumido;
 	private BigDecimal limite;
 	
+	// Relación con presupuesto
 	@ManyToOne
 	@JoinColumn(name = "presupuesto_id", nullable = false)
 	private Presupuesto presupuesto;

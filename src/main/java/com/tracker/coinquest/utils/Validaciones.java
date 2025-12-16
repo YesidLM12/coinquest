@@ -63,7 +63,7 @@ public class Validaciones {
 			throw new ValidationException("El mes debe estar entre 1 y 12.");
 		}
 		
-		if (dto.anio() == null || dto.anio().getValue() < Year.now().getValue()) {
+		if (dto.anio() < Year.now().getValue()) {
 			throw new ValidationException("El año debe ser mayor o igual al año actual.");
 		}
 	}

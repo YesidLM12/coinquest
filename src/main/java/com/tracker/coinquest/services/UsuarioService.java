@@ -5,6 +5,7 @@ import com.tracker.coinquest.dto.RegistroRequestDTO;
 import com.tracker.coinquest.entities.Usuario;
 import com.tracker.coinquest.exceptions.NoAuthenticatedException;
 import com.tracker.coinquest.exceptions.NotFoundException;
+import com.tracker.coinquest.exceptions.ReglaNegocioException;
 import com.tracker.coinquest.mappers.UsuarioMapper;
 import com.tracker.coinquest.repositories.UsuarioRepository;
 import com.tracker.coinquest.utils.PasswordUtil;
@@ -32,7 +33,7 @@ public class UsuarioService {
 		
 		Usuario usuarioExistente = usuarioRepository.findByEmail(dto.email());
 		if (usuarioExistente != null) {
-				throw new IllegalArgumentException("El usuario ya existe en el sistema");
+				throw new ReglaNegocioException("El usuario ya existe en el sistema");
 		}
 		
 		Usuario usuario = UsuarioMapper.toEntity(dto);
