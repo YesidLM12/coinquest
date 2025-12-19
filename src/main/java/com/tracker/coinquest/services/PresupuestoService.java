@@ -3,6 +3,7 @@ package com.tracker.coinquest.services;
 import com.tracker.coinquest.dto.PresupuestoDTO;
 import com.tracker.coinquest.entities.Presupuesto;
 import com.tracker.coinquest.entities.Usuario;
+import com.tracker.coinquest.exceptions.NotFoundException;
 import com.tracker.coinquest.mappers.PresupuestoMapper;
 import com.tracker.coinquest.repositories.PresupuestoRepository;
 import com.tracker.coinquest.utils.Validaciones;
@@ -44,7 +45,7 @@ public class PresupuestoService {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Verificar que el presupuesto exista en la base de datos
-		Presupuesto presupuestoExistente = presupuestoRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Presupuesto no encontrado con ID: " + id));
+		Presupuesto presupuestoExistente = presupuestoRepository.findById(id).orElseThrow(() -> new NotFoundException("Presupuesto no encontrado con ID: " + id));
 		
 		// Verificar que el presupuesto pertenece al usuario autenticado
 		if (!presupuestoExistente.getUsuario().getId().equals(usuario.getId())) {

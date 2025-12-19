@@ -37,7 +37,7 @@ public class GastoServices {
 		Usuario usuario = usuarioService.getUsuarioAutenticado();
 		
 		// Asignar el usuario al gasto
-		usuario.addGasto(gasto);
+		gasto.setUsuario(usuario);
 		
 		// Obtener el presupuesto del usuario
 		Presupuesto presupuesto = usuario.getPresupuesto();
@@ -91,9 +91,9 @@ public class GastoServices {
 		if (!gasto.getUsuario().getId().equals(usuario.getId())) {
 			throw new AccessDeniedException("No tienes permiso para eliminar este gasto");
 		}
-		
-		// Eliminar gasto
-		usuario.removeGasto(gasto);
+
+		// Eliminar el gasto
+		gastoRepository.delete(gasto);
 	}
 	
 	public List<Gastos> filtrarPorFecha(LocalDate fecha) {
