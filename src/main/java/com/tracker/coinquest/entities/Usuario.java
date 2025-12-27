@@ -48,4 +48,8 @@ public class Usuario {
 	@OneToOne
 	(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
 	private Avatar avatar;
+
+	// relación con userProgress
+	@OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+	private UserProgress userProgress;
 }

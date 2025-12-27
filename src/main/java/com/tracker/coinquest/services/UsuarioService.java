@@ -29,8 +29,6 @@ public class UsuarioService {
 	// Registrar usuario
 	public Usuario registrarUsuario(RegistroRequestDTO dto) {
 		
-		Validaciones.registroDTOValido(dto);
-		
 		Usuario usuarioExistente = usuarioRepository.findByEmail(dto.email());
 		if (usuarioExistente != null) {
 				throw new ReglaNegocioException("El usuario ya existe en el sistema");
@@ -43,8 +41,6 @@ public class UsuarioService {
 	
 	// Actualizar usuario
 	public Usuario actualizarUsuario(Long id, RegistroRequestDTO dto) {
-		
-		Validaciones.registroDTOValido(dto);
 		
 		Usuario usuarioExistente = usuarioRepository.findById(id)
 						.orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con ID: " + id));
